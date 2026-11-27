@@ -1,0 +1,77 @@
+/* ---------- Mizvo neon system ---------- */
+:root {
+  --neon-pink: #ff4fd8;
+  --neon-magenta: #d946ef;
+  --neon-violet: #7c3aed;
+  --neon-blue: #3b5bff;
+  --neon-cyan: #3ee8ff;
+}
+
+/* Wordmark gradient, matches the logo (magenta -> violet -> blue) */
+.neon-brand {
+  background: linear-gradient(90deg, #ff3de6 0%, #c026d3 30%, #7c3aed 62%, #3b5bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 6px rgba(217, 70, 239, 0.75)) drop-shadow(0 0 14px rgba(59, 91, 255, 0.45));
+}
+
+.neon-gradient-text {
+  background: linear-gradient(90deg, var(--neon-pink), #a855f7 45%, var(--neon-cyan), var(--neon-pink));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 10px rgba(217, 70, 239, 0.6)) drop-shadow(0 0 22px rgba(62, 232, 255, 0.35));
+  animation: neon-shift 6s ease-in-out infinite;
+}
+
+.neon-text {
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.5), 0 0 14px rgba(217, 70, 239, 0.75), 0 0 32px rgba(168, 85, 247, 0.55), 0 0 54px rgba(62, 232, 255, 0.3);
+}
+.neon-text-pink {
+  text-shadow: 0 0 6px rgba(255, 79, 216, 0.9), 0 0 18px rgba(255, 79, 216, 0.6), 0 0 36px rgba(217, 70, 239, 0.45);
+}
+.neon-text-cyan {
+  text-shadow: 0 0 6px rgba(62, 232, 255, 0.9), 0 0 18px rgba(62, 232, 255, 0.55);
+}
+
+.neon-flicker {
+  animation: neon-flicker 6s linear infinite;
+}
+
+.neon-box {
+  box-shadow: 0 0 0 1px rgba(255, 79, 216, 0.3), 0 0 18px rgba(217, 70, 239, 0.32), 0 0 42px rgba(62, 232, 255, 0.16), inset 0 0 24px rgba(168, 85, 247, 0.12);
+  transition: box-shadow 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
+}
+.neon-box:hover {
+  border-color: rgba(62, 232, 255, 0.85);
+  box-shadow: 0 0 0 1px rgba(62, 232, 255, 0.6), 0 0 26px rgba(255, 79, 216, 0.55), 0 0 60px rgba(62, 232, 255, 0.35), inset 0 0 30px rgba(168, 85, 247, 0.2);
+}
+
+.neon-pulse {
+  animation: neon-pulse 3.2s ease-in-out infinite;
+}
+
+.neon-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-pink), var(--neon-cyan), transparent);
+  box-shadow: 0 0 12px var(--neon-pink), 0 0 24px var(--neon-cyan);
+}
+
+@keyframes neon-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes neon-flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.6; }
+}
+@keyframes neon-pulse {
+  0%, 100% { box-shadow: 0 0 14px rgba(255, 79, 216, 0.45), 0 0 34px rgba(124, 58, 237, 0.3); }
+  50% { box-shadow: 0 0 24px rgba(62, 232, 255, 0.6), 0 0 60px rgba(255, 79, 216, 0.4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-gradient-text, .neon-flicker, .neon-pulse { animation: none; }
+}

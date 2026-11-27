@@ -13,11 +13,11 @@ export default function SubpageNav({ className = "", buttonClass = "" }) {
       className={`flex items-center justify-between gap-3 ${className}`}
     >
       <Link className="flex min-w-0 items-center gap-2 font-black sm:gap-3" href="/">
-        <Image alt="Mega Chat Live" width={60} height={60} className="h-11 w-11 shrink-0 object-contain sm:h-13 sm:w-13" src="/assets/megalive-logo.png" />
-        <span className="truncate text-sm min-[380px]:text-base">Mega Chat Live</span>
+        <Image alt="Mizvo Live" width={512} height={512} className="neon-pulse h-11 w-11 shrink-0 rounded-full object-contain sm:h-13 sm:w-13" src="/assets/mizvo-icon.png" />
+        <span className="neon-brand truncate text-lg min-[380px]:text-xl">Mizvo Live</span>
       </Link>
       <Link
-        className={`shrink-0 rounded-full border border-white/30 px-3 py-2 text-[10px] font-black uppercase transition hover:-translate-y-0.5 hover:bg-white/10 min-[380px]:px-4 min-[380px]:text-xs sm:px-5 sm:py-2.5 ${buttonClass}`}
+        className={`shrink-0 neon-box rounded-full border border-[#ff4fd8]/60 px-3 py-2 text-[10px] font-black uppercase transition hover:-translate-y-0.5 hover:bg-white/10 min-[380px]:px-4 min-[380px]:text-xs sm:px-5 sm:py-2.5 ${buttonClass}`}
         href="/"
       >
         Back home

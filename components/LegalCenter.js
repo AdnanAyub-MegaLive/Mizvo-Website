@@ -22,28 +22,28 @@ export default function LegalCenter({ initial = "privacy" }) {
   };
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[radial-gradient(circle_at_21%_12%,rgba(255,255,255,0.18),transparent_12%),radial-gradient(circle_at_78%_22%,rgba(2,207,255,0.30),transparent_24%),linear-gradient(130deg,#03153f_0%,#064ba8_42%,#087fd1_70%,#05bde9_100%)] bg-size-[180%_180%] px-3 py-4 text-white min-[380px]:px-4 sm:px-8 sm:py-6 lg:py-10">
+    <main className="min-h-screen overflow-x-hidden bg-[radial-gradient(circle_at_21%_12%,rgba(255,255,255,0.18),transparent_12%),radial-gradient(circle_at_78%_22%,rgba(168,85,247,0.30),transparent_24%),linear-gradient(130deg,#0a0322_0%,#2b0a6e_42%,#5b21e6_70%,#1fb6ff_100%)] bg-size-[180%_180%] px-3 py-4 text-white min-[380px]:px-4 sm:px-8 sm:py-6 lg:py-10">
       <SubpageNav className="mx-auto mb-5 max-w-295 sm:mb-8" />
       <div className="mx-auto max-w-295 space-y-7">
         <Reveal
           as="header"
-          className="overflow-hidden rounded-3xl border border-[#dca72c]/60 bg-[radial-gradient(circle_at_50%_0%,rgba(14,104,224,0.42),transparent_55%),#020b27] px-4 py-8 text-center min-[380px]:px-5 sm:rounded-4xl sm:p-12"
+          className="neon-box overflow-hidden rounded-3xl border border-[#c026d3]/60 bg-[radial-gradient(circle_at_50%_0%,rgba(147,51,234,0.42),transparent_55%),#0a0320] px-4 py-8 text-center min-[380px]:px-5 sm:rounded-4xl sm:p-12"
         >
-          <p className="mb-3 text-[10px] font-black uppercase tracking-[0.22em] text-[#ffd34f] sm:text-xs sm:tracking-[0.3em]">Legal center</p>
-          <h1 className="wrap-break-word text-[clamp(30px,9vw,72px)] font-black leading-[1.02]">
+          <p className="mb-3 text-[10px] font-black uppercase tracking-[0.22em] text-[#ff4fd8] sm:text-xs sm:tracking-[0.3em]">Legal center</p>
+          <h1 className="neon-text wrap-break-word text-[clamp(30px,9vw,72px)] font-black leading-[1.02]">
             Privacy Policy
             <br />
-            <span className="text-[#ffd34f]">&amp; Terms and Conditions</span>
+            <span className="neon-gradient-text">&amp; Terms and Conditions</span>
           </h1>
           <p className="mx-auto mt-5 max-w-190 text-sm leading-6 text-white/72 sm:mt-6 sm:text-base sm:leading-7">
-            Learn how Mega Chat Live (the MegaLive app) protects your information and review the rules that apply when using our services.
+            Learn how Mizvo Live protects your information and review the rules that apply when using our services.
           </p>
           <p className="mt-4 text-sm text-white/72">Effective July 12, 2026</p>
         </Reveal>
 
         <Reveal
           delay={0.1}
-          className="grid grid-cols-2 gap-2 rounded-2xl border border-[#dca72c]/35 bg-[#04102d] p-2 min-[380px]:gap-3 min-[380px]:p-3 sm:rounded-3xl sm:p-4"
+          className="grid grid-cols-2 gap-2 rounded-2xl border border-[#c026d3]/35 bg-[#0d0428] p-2 min-[380px]:gap-3 min-[380px]:p-3 sm:rounded-3xl sm:p-4"
           role="tablist"
           aria-label="Legal documents"
         >
@@ -58,13 +58,13 @@ export default function LegalCenter({ initial = "privacy" }) {
                 aria-controls={t.id}
                 onClick={() => select(t)}
                 className={`relative min-h-12 rounded-xl border px-2 py-3 text-center text-xs font-black uppercase leading-tight transition hover:-translate-y-0.5 min-[380px]:text-sm sm:min-h-14 sm:rounded-2xl sm:px-6 sm:py-4 sm:text-lg sm:tracking-wider ${
-                  on ? "border-[#ffd34f] text-[#020718] shadow-[0_10px_30px_rgba(239,189,60,0.25)]" : "border-[#dca72c]/45 bg-[#020b24] text-[#ffd34f] hover:border-[#ffd34f]"
+                  on ? "border-[#ff4fd8] text-[#08021a] shadow-[0_10px_30px_rgba(236,72,153,0.25)]" : "border-[#c026d3]/45 bg-[#0a0320] text-[#ff4fd8] hover:border-[#ff4fd8]"
                 }`}
               >
                 {on && (
                   <motion.span
                     layoutId="legal-tab"
-                    className="absolute inset-0 rounded-xl bg-[linear-gradient(135deg,#8d5708,#efbd3c)] sm:rounded-2xl"
+                    className="absolute inset-0 rounded-xl bg-[linear-gradient(135deg,#7e22ce,#ec4899)] sm:rounded-2xl"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
                   />
                 )}
@@ -83,9 +83,9 @@ export default function LegalCenter({ initial = "privacy" }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -16 }}
               transition={{ duration: 0.35 }}
-              className="min-w-0 scroll-mt-6 rounded-2xl border border-[#dca72c]/35 bg-[#04102d] p-4 min-[380px]:p-5 sm:rounded-3xl sm:p-8"
+              className="min-w-0 scroll-mt-6 rounded-2xl border border-[#c026d3]/35 bg-[#0d0428] p-4 min-[380px]:p-5 sm:rounded-3xl sm:p-8"
             >
-              <h2 className="mb-6 wrap-break-word text-2xl font-black text-[#ffd34f] min-[380px]:text-3xl sm:mb-8 sm:text-4xl">{tab.label}</h2>
+              <h2 className="mb-6 wrap-break-word neon-text-pink text-2xl font-black text-[#ff4fd8] min-[380px]:text-3xl sm:mb-8 sm:text-4xl">{tab.label}</h2>
               <div className="space-y-7 sm:space-y-8">
                 {legal[tab.key].map((s, i) => (
                   <Reveal key={s.title} y={20} delay={Math.min(i, 4) * 0.04}>

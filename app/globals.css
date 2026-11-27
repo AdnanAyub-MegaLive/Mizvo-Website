@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./neon.css";
 
 html {
   scroll-behavior: smooth;
@@ -10,14 +11,14 @@ html {
 .site-header::after {
   content: "";
   pointer-events: none;
-  background: linear-gradient(90deg, #0000, #6fdbff, #fff, #6fdbff, #0000);
+  background: linear-gradient(90deg, #0000, #3ee8ff, #fff, #3ee8ff, #0000);
   width: 500px;
   height: 2px;
   animation: 3s linear infinite move-header-line;
   position: absolute;
   bottom: 0;
   left: -500px;
-  box-shadow: 0 0 10px #6fdbff, 0 0 20px #6fdbff80;
+  box-shadow: 0 0 10px #3ee8ff, 0 0 20px #3ee8ff80;
 }
 @media (prefers-reduced-motion: reduce) {
   .site-header::after {
@@ -40,7 +41,7 @@ html {
 .nav-link::after {
   content: "";
   transform-origin: 0;
-  background: #6fdbff;
+  background: #3ee8ff;
   border-radius: 999px;
   height: 2px;
   transition: transform 0.3s;
@@ -49,11 +50,11 @@ html {
   left: 0;
   right: 0;
   transform: scaleX(0);
-  box-shadow: 0 0 9px #6fdbffcc;
+  box-shadow: 0 0 9px #3ee8ffcc;
 }
 .nav-link:hover,
 .nav-link:focus-visible {
-  color: #6fdbff;
+  color: #3ee8ff;
 }
 .nav-link:hover::after,
 .nav-link:focus-visible::after {

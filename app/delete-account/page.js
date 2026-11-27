@@ -2,10 +2,10 @@ import SubpageNav from "@/components/SubpageNav";
 import Footer from "@/components/Footer";
 import { Reveal } from "@/components/Motion";
 
-export const metadata = { title: "Delete Account – Mega Chat Live" };
+export const metadata = { title: "Delete Account – Mizvo Live" };
 
 const steps = [
-  ["Send a request", 'Email customer-service@megachat.live with the subject "Delete my account". Send it from the email address linked to your account, or include your MegaLive user ID.'],
+  ["Send a request", 'Email customer-service@megachat.live with the subject "Delete my account". Send it from the email address linked to your account, or include your Mizvo Live user ID.'],
   ["Verification", "We may ask you to confirm that you own the account before deleting it."],
   ["Deletion", "We delete your profile, posts, messages, photos, and other account data within 30 days of confirming your request."],
   ["What we keep", "Transaction, wallet, payout, and moderation records may be kept for up to [X] years where the law, accounting, fraud prevention, or safety requires it. These records are not used for any other purpose."],
@@ -14,19 +14,19 @@ const steps = [
 
 export default function Page() {
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[linear-gradient(130deg,#03153f_0%,#064ba8_42%,#087fd1_70%,#05bde9_100%)] px-3 py-4 text-white min-[380px]:px-4 sm:px-8 sm:py-6 lg:py-10">
+    <main className="min-h-screen overflow-x-hidden bg-[linear-gradient(130deg,#0a0322_0%,#2b0a6e_42%,#5b21e6_70%,#1fb6ff_100%)] px-3 py-4 text-white min-[380px]:px-4 sm:px-8 sm:py-6 lg:py-10">
       <SubpageNav className="mx-auto mb-5 max-w-295 sm:mb-8" />
       <div className="mx-auto max-w-295 space-y-7">
-        <Reveal as="header" className="rounded-3xl border border-[#ffd34f] bg-[#020b27] px-4 py-8 text-center sm:rounded-4xl sm:p-12">
-          <p className="mb-3 text-[10px] font-black uppercase tracking-[0.22em] text-[#ffd34f] sm:text-xs sm:tracking-[0.3em]">Account</p>
-          <h1 className="text-[clamp(30px,9vw,64px)] font-black leading-[1.05]">
-            Delete your <span className="text-[#ffd34f]">Mega Chat Live</span> account
+        <Reveal as="header" className="neon-box rounded-3xl border border-[#ff4fd8] bg-[#0a0320] px-4 py-8 text-center sm:rounded-4xl sm:p-12">
+          <p className="mb-3 text-[10px] font-black uppercase tracking-[0.22em] text-[#ff4fd8] sm:text-xs sm:tracking-[0.3em]">Account</p>
+          <h1 className="neon-text text-[clamp(30px,9vw,64px)] font-black leading-[1.05]">
+            Delete your <span className="neon-gradient-text">Mizvo Live</span> account
           </h1>
           <p className="mx-auto mt-5 max-w-190 text-sm leading-6 text-white/72 sm:text-base sm:leading-7">
-            This page explains how to delete your MegaLive app account and what happens to your data.
+            This page explains how to delete your Mizvo Live app account and what happens to your data.
           </p>
         </Reveal>
-        <Reveal as="section" delay={0.1} className="rounded-2xl border border-[#dca72c]/35 bg-[#04102d] p-4 min-[380px]:p-5 sm:rounded-3xl sm:p-8">
+        <Reveal as="section" delay={0.1} className="rounded-2xl border border-[#c026d3]/35 bg-[#0d0428] p-4 min-[380px]:p-5 sm:rounded-3xl sm:p-8">
           <div className="space-y-7 sm:space-y-8">
             {steps.map(([title, text], i) => (
               <Reveal key={title} y={20} x={-20} delay={0.15 + i * 0.08}>
@@ -38,7 +38,7 @@ export default function Page() {
             ))}
           </div>
           <a
-            className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-[linear-gradient(135deg,#8d5708,#efbd3c)] px-6 text-sm font-black uppercase text-[#020718] transition hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(239,189,60,0.35)]"
+            className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full neon-pulse bg-[linear-gradient(135deg,#7e22ce,#ec4899)] px-6 text-sm font-black uppercase text-white transition hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(236,72,153,0.35)]"
             href="mailto:customer-service@megachat.live?subject=Delete%20my%20account"
           >
             Email a deletion request
