@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import legal from "@/data/legal.json";
 import SubpageNav from "./SubpageNav";
@@ -16,10 +16,14 @@ export default function LegalCenter({ initial = "privacy" }) {
   const [active, setActive] = useState(initial);
   const tab = tabs.find((t) => t.key === active);
 
+  // Keep the browser tab title in sync with the selected document.
+  useEffect(() => {
+    window.document.title = `${tab.label} – Mizvo Live`;
+  }, [tab.label]);
+
   const select = (t) => {
     setActive(t.key);
     window.history.replaceState(null, "", t.path);
-    document.title = `${t.label} – Mizvo Live`;
   };
 
   return (
