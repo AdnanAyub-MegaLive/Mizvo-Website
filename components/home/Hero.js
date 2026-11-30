@@ -27,12 +27,62 @@ const mobileLinks = [
   ["/delete-account", "Delete account"],
 ];
 
+const PlayIcon = () => (
+  <svg viewBox="0 0 24 24" className="h-7 w-7" aria-hidden="true">
+    <path fill="#12c8ff" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Z" />
+    <path fill="#ff2bf1" d="m17.1 8.7-3.3 3.3-10.2-10.2c.3-.2.8-.2 1.2 0l12.3 6.9Z" />
+    <path fill="#3339c8" d="m17.1 15.3-12.3 6.9c-.4.2-.9.2-1.2 0L13.8 12l3.3 3.3Z" />
+    <path fill="#9810b4" d="m20.4 13.4-3.3 1.9-3.3-3.3 3.3-3.3 3.3 1.9c1 .6 1 2.2 0 2.8Z" />
+  </svg>
+);
+
+// [label, small caption, href, icon]
 const stores = [
-  ["Apple Store", "", "#"],
-  ["Google Play", "", PLAY_URL],
-  ["Huawei", "", "#"],
-  ["Android", "", "#"],
+  ["Google Play", "Get it on", PLAY_URL, <PlayIcon key="p" />],
+  ["Huawei", "Explore it on", "#", <span key="h" className="text-2xl">📱</span>],
+  ["Android", "Download APK", "#", <span key="a" className="text-2xl">🤖</span>],
 ];
+
+const rotating = ["voice.", "vibes.", "party."];
+
+function RotatingWord() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setI((n) => (n + 1) % rotating.length), 2600);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <span className="relative inline-block">
+      <AnimatePresence mode="wait">
+        <motion.span
+          key={rotating[i]}
+          className="neon-gradient-text inline-block"
+          initial={{ y: "70%", opacity: 0, filter: "blur(8px)" }}
+          animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+          exit={{ y: "-70%", opacity: 0, filter: "blur(8px)" }}
+          transition={{ duration: 0.45, ease }}
+        >
+          {rotating[i]}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
+
+function SoundWave({ bars = 28 }) {
+  return (
+    <div className="flex h-12 items-center justify-center gap-1" aria-hidden="true">
+      {Array.from({ length: bars }).map((_, i) => (
+        <motion.span
+          key={i}
+          className="w-1 rounded-full bg-[linear-gradient(180deg,#ff0bff,#3339c8,#0fb7ff)] shadow-[0_0_8px_rgba(255,11,255,0.6)]"
+          animate={{ height: ["20%", `${30 + ((i * 37) % 70)}%`, "20%"] }}
+          transition={{ duration: 0.9 + (i % 5) * 0.15, repeat: Infinity, ease: "easeInOut", delay: (i % 7) * 0.08 }}
+        />
+      ))}
+    </div>
+  );
+}
 
 /* ---------- Floating glass header ---------- */
 function Header({ onMenu, open }) {
@@ -191,17 +241,18 @@ export default function Hero() {
           </motion.span>
 
           <h1 className="mt-7 text-[clamp(48px,7.4vw,100px)] font-black leading-[0.95] tracking-tight">
-            {[
-              ["Make friends", "neon-text"],
-              ["through your", "neon-text"],
-              ["voice.", "neon-gradient-text"],
-            ].map(([line, cls], i) => (
+            {["Make friends", "through your"].map((line, i) => (
               <span key={line} className="-mx-6 -my-3 block overflow-hidden px-6 py-3">
-                <motion.span className={`block ${cls}`} initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.3 + i * 0.12, ease }}>
+                <motion.span className="neon-text block" initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.3 + i * 0.12, ease }}>
                   {line}
                 </motion.span>
               </span>
             ))}
+            <span className="-mx-6 -my-3 block overflow-hidden px-6 py-3">
+              <motion.span className="block" initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.54, ease }}>
+                <RotatingWord />
+              </motion.span>
+            </span>
           </h1>
 
           <motion.p
@@ -213,8 +264,8 @@ export default function Hero() {
             Mizvo Live brings real-time voice rooms, playful gifts, and warm communities into one electric social stage.
           </motion.p>
 
-          <div id="download" className="mt-9 grid max-w-160 grid-cols-2 gap-3 xl:grid-cols-4">
-            {stores.map(([s, , href], i) => (
+          <div id="download" className="mt-9 flex flex-wrap gap-2.5">
+            {stores.map(([s, caption, href, icon], i) => (
               <motion.a
                 key={s}
                 href={href}
@@ -222,11 +273,15 @@ export default function Hero() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.9 + i * 0.08 }}
                 whileHover={{ y: -4 }}
-                className={`flex min-h-12 items-center justify-center whitespace-nowrap rounded-2xl px-4 text-sm font-black ${
-                  i === 1 ? "neon-btn" : "neon-box border border-white/15 bg-white/5 backdrop-blur-xl"
+                className={`flex min-h-15 items-center gap-2.5 whitespace-nowrap rounded-2xl px-4 py-2 max-[560px]:flex-1 ${
+                  i === 0 ? "neon-btn" : "neon-box border border-white/15 bg-white/5 backdrop-blur-xl"
                 }`}
               >
-                {s}
+                {i === 0 ? <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#070826]/70">{icon}</span> : icon}
+                <span className="text-left leading-tight">
+                  <span className="block text-[10px] font-bold uppercase tracking-wider text-white/70">{caption}</span>
+                  <span className="block text-base font-black">{s}</span>
+                </span>
               </motion.a>
             ))}
           </div>
@@ -255,12 +310,24 @@ export default function Hero() {
           <div className="absolute aspect-square w-[min(78%,390px)] rounded-full border border-[#12c8ff]/40 shadow-[0_0_40px_rgba(18,200,255,0.35),inset_0_0_40px_rgba(18,200,255,0.2)]" />
           <motion.div style={{ y: phoneY }} className="relative z-10 w-[min(76%,380px)]">
             <motion.div
+              className="relative"
               initial={{ opacity: 0, y: 80, rotate: -6 }}
               animate={{ opacity: 1, y: [0, -14, 0], rotate: 0 }}
               transition={{ opacity: { duration: 0.9, delay: 0.4 }, rotate: { duration: 0.9, delay: 0.4, ease }, y: { duration: 6, delay: 1.3, repeat: Infinity, ease: "easeInOut" } }}
             >
               <Image alt="" width={540} height={712} priority className="w-full drop-shadow-[0_0_40px_rgba(255,43,241,0.45)]" src="/assets/chat-rooms.png" />
+              <span className="absolute left-1/2 top-[3%] flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-[#ff0bff] px-3 py-1 text-[11px] font-black uppercase tracking-widest shadow-[0_0_18px_#ff0bff]">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" /> Live
+              </span>
             </motion.div>
+          </motion.div>
+          <motion.div
+            className="neon-box absolute -bottom-2 z-20 rounded-2xl border border-white/15 bg-[#070826]/75 px-4 py-1 backdrop-blur-xl"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.4 }}
+          >
+            <SoundWave />
           </motion.div>
           {liveChips.map(([icon, title, sub, pos], i) => (
             <Float key={title} delay={1 + i * 0.2} duration={4 + i * 0.7} className={`absolute z-20 ${pos}`}>
