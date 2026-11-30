@@ -219,97 +219,86 @@ export function Features() {
   );
 }
 
-/* ---------- About: bento layout ---------- */
-const values = [
-  ["🌏", "Global community", "Meet people from around the world through voice.", "#0fb7ff"],
-  ["🤝", "Real relationships", "Turn strangers into friends, one conversation at a time.", "#ff0bff"],
-  ["✨", "Discover talent", "Find and support social talent shining on stage.", "#9810b4"],
+/* ---------- About: cinematic map with glass story card ---------- */
+const highlights = [
+  ["🎙️", "Voice first"],
+  ["🌏", "Worldwide"],
+  ["💜", "Real friends"],
 ];
 
 export function About() {
   return (
     <section id="about" className="relative overflow-hidden bg-[#070826] px-[clamp(20px,5vw,80px)] py-28 max-[560px]:py-16">
-      <div className="aurora aurora-1 opacity-20!" />
       <div className="relative mx-auto max-w-300">
-        <SectionTitle eyebrow="About us" title="Real voices," accent="real community.">
-          Mizvo Live is a group voice chat app built for real human community, fun entertainment, and friendly online moments. Meet people through voice, build relationships, and discover social talent from around the world.
-        </SectionTitle>
-
-        <div className="mt-14 grid grid-cols-3 gap-5 max-[960px]:grid-cols-2 max-[680px]:grid-cols-1 max-[560px]:mt-10 max-[560px]:gap-4">
-          {/* Map / office card */}
-          <Reveal
-            scale={0.95}
-            className="relative col-span-2 row-span-3 overflow-hidden rounded-[28px] bg-[linear-gradient(135deg,#ff0bff,#9810b4,#3339c8,#0fb7ff)] p-px shadow-[0_0_40px_rgba(255,11,255,0.25)] max-[680px]:col-span-1"
-          >
-            <div className="relative flex h-full flex-col overflow-hidden rounded-[27px] bg-[#0b0b30]">
-              <div className="relative min-h-60 flex-1 overflow-hidden">
-                <Image alt="Hong Kong office and map" fill sizes="(max-width: 960px) 100vw, 66vw" className="object-cover transition-transform duration-700 hover:scale-105" src="/assets/hong-kong-map.png" />
-                <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(11,11,48,0.95))]" />
-              </div>
-              <div className="relative flex flex-wrap items-center justify-between gap-4 p-6 sm:p-7">
-                <div className="flex items-center gap-3">
-                  <span className="relative grid h-12 w-12 place-items-center rounded-2xl bg-[linear-gradient(135deg,#ff0bff,#3339c8)] text-xl shadow-[0_0_20px_rgba(255,11,255,0.55)]">
-                    📍
-                    <span className="absolute -right-1 -top-1 flex h-3 w-3">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#12c8ff]" />
-                      <span className="relative inline-flex h-3 w-3 rounded-full bg-[#12c8ff]" />
-                    </span>
-                  </span>
-                  <div>
-                    <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#12c8ff]">Our home</p>
-                    <p className="text-lg font-black">Hong Kong office</p>
-                  </div>
-                </div>
-                <span className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-bold text-white/80">Connecting voices worldwide</span>
-              </div>
-            </div>
-          </Reveal>
-
-          {/* Value cards */}
-          {values.map(([icon, title, text, color], i) => (
-            <Reveal
-              key={title}
-              x={40}
-              y={0}
-              delay={0.1 + i * 0.1}
-              whileHover={{ x: -4 }}
-              className="neon-box relative flex items-center gap-4 overflow-hidden rounded-3xl border border-white/10 bg-white/4 p-5 backdrop-blur-xl max-[960px]:col-span-1"
-            >
-              <span className="absolute -left-8 -top-8 h-24 w-24 rounded-full opacity-30 blur-2xl" style={{ background: color }} />
-              <span
-                className="relative grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-2xl"
-                style={{ background: `linear-gradient(135deg, ${color}, #070826)`, boxShadow: `0 0 20px ${color}88` }}
-              >
-                {icon}
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionTitle center={false} eyebrow="About us" title="Real voices," accent="real community." />
+          <Reveal delay={0.2} className="flex flex-wrap gap-2.5">
+            {highlights.map(([icon, label]) => (
+              <span key={label} className="neon-box flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-bold">
+                <span>{icon}</span>
+                {label}
               </span>
-              <div className="relative">
-                <h3 className="font-black">{title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-white/65">{text}</p>
-              </div>
-            </Reveal>
-          ))}
-
-          {/* Mission strip */}
-          <Reveal
-            delay={0.2}
-            className="col-span-3 flex flex-col items-center gap-5 rounded-3xl border border-[#ff2bf1]/30 bg-[linear-gradient(90deg,rgba(255,11,255,0.12),rgba(51,57,200,0.12),rgba(15,183,255,0.12))] px-7 py-6 text-center sm:flex-row sm:text-left max-[960px]:col-span-2 max-[680px]:col-span-1"
-          >
-            <Image alt="" width={512} height={512} className="neon-pulse h-14 w-14 shrink-0 rounded-full" src="/assets/mizvo-icon.png" />
-            <p className="flex-1 text-[clamp(18px,2.2vw,24px)] font-black leading-snug">
-              <span className="neon-text">Our mission: </span>
-              <span className="neon-gradient-text">give every voice a stage.</span>
-            </p>
-            <div className="flex -space-x-3">
-              {["😎", "🥰", "🤩", "😄", "🎤"].map((e) => (
-                <span key={e} className="grid h-10 w-10 place-items-center rounded-full border-2 border-[#070826] bg-[linear-gradient(135deg,#ff2bf1,#3339c8)] text-lg">
-                  {e}
-                </span>
-              ))}
-            </div>
+            ))}
           </Reveal>
         </div>
+
+        <Reveal scale={0.96} delay={0.1} className="group relative mt-12 max-[560px]:mt-8">
+          {/* animated gradient frame */}
+          <motion.div
+            aria-hidden="true"
+            className="absolute -inset-px rounded-[36px] bg-[linear-gradient(90deg,#ff0bff,#9810b4,#3339c8,#0fb7ff,#ff0bff)] bg-size-[300%_100%] opacity-90 blur-[1px]"
+            animate={{ backgroundPosition: ["0% 0%", "100% 0%"] }}
+            transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+          />
+          <div className="relative overflow-hidden rounded-[35px] bg-[#070826]">
+            <div className="relative aspect-[1142/382] w-full max-[960px]:aspect-[16/9] max-[560px]:aspect-[4/3]">
+              <Image
+                alt="Hong Kong office and map"
+                fill
+                sizes="100vw"
+                className="object-cover object-left transition-transform duration-1000 group-hover:scale-[1.03]"
+                src="/assets/hong-kong-map.png"
+              />
+              <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,8,38,0.92)_0%,rgba(7,8,38,0.55)_45%,transparent_75%)] max-[960px]:bg-[linear-gradient(180deg,transparent_30%,rgba(7,8,38,0.95)_100%)]" />
+
+              {/* Location pin */}
+              <div className="absolute right-[12%] top-[18%] max-[960px]:right-6 max-[960px]:top-6">
+                <span className="relative flex h-5 w-5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ff0bff] opacity-75" />
+                  <span className="relative inline-flex h-5 w-5 rounded-full border-2 border-white bg-[#ff0bff] shadow-[0_0_16px_#ff0bff]" />
+                </span>
+              </div>
+
+              {/* Story card on desktop sits over the image */}
+              <div className="absolute inset-y-0 left-0 flex w-[min(52%,560px)] items-center p-10 max-[960px]:hidden">
+                <StoryCard />
+              </div>
+            </div>
+            {/* On tablet/mobile the story card sits under the image */}
+            <div className="hidden p-6 min-[561px]:p-8 max-[960px]:block">
+              <StoryCard />
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
+  );
+}
+
+function StoryCard() {
+  return (
+    <div className="rounded-3xl border border-white/15 bg-[#070826]/60 p-7 backdrop-blur-xl max-[960px]:border-0 max-[960px]:bg-transparent max-[960px]:p-0 max-[960px]:backdrop-blur-none">
+      <div className="flex items-center gap-3">
+        <Image alt="" width={512} height={512} className="neon-pulse h-11 w-11 rounded-full" src="/assets/mizvo-icon.png" />
+        <div>
+          <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#12c8ff]">Hong Kong office</p>
+          <p className="neon-brand text-lg font-black">Mizvo Live</p>
+        </div>
+      </div>
+      <p className="mt-5 text-[16px] leading-[1.8] text-white/80">
+        Mizvo Live is a group voice chat app built for real human community, fun entertainment, and friendly online moments. Meet people through voice, build relationships, and discover social talent from around the world.
+      </p>
+    </div>
   );
 }
 
