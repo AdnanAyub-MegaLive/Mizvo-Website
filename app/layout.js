@@ -9,7 +9,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className="overflow-x-hidden bg-white font-sans text-[#0a0322] antialiased">{children}</body>
+      <body className="overflow-x-hidden bg-white font-sans text-[#070826] antialiased">{children}</body>
     </html>
   );
 }

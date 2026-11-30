@@ -16,17 +16,17 @@ const cols = [
 const cellClass = [
   "font-semibold text-white",
   "font-medium text-white/80",
-  "text-right font-semibold text-[#3ee8ff]",
-  "font-semibold text-[#3ee8ff]",
-  "text-right font-black text-[#ff4fd8]",
-  "text-right text-[#3ee8ff]",
+  "text-right font-semibold text-[#12c8ff]",
+  "font-semibold text-[#12c8ff]",
+  "text-right font-black text-[#ff2bf1]",
+  "text-right text-[#12c8ff]",
 ];
 
 export default function SalaryTable() {
   return (
     <Reveal
       delay={0.1}
-      className="mt-7 overflow-hidden rounded-2xl border border-white/15 bg-[#0d0428]/85 shadow-[0_24px_70px_rgba(7,2,26,0.3)] backdrop-blur-xl sm:mt-8 sm:rounded-3xl"
+      className="mt-7 overflow-hidden rounded-2xl border border-white/15 bg-[#0b0b30]/85 shadow-[0_24px_70px_rgba(7,2,26,0.3)] backdrop-blur-xl sm:mt-8 sm:rounded-3xl"
     >
       <div className="border-b border-white/12 px-5 py-4 sm:px-6">
         <h2 className="text-lg font-black sm:text-xl">Host Salary Schedule</h2>
@@ -37,7 +37,7 @@ export default function SalaryTable() {
       <div className="overflow-x-auto">
         <table className="w-full min-w-100 border-collapse text-left">
           <caption className="sr-only">Host salary and agency policy tiers, coin targets, base dollar amounts, rates, agency payouts, and rewards</caption>
-          <thead className="bg-[linear-gradient(90deg,#2b0a6e,#5b21e6,#1fb6ff)] text-xs uppercase tracking-[0.12em] text-white sm:text-sm">
+          <thead className="bg-[linear-gradient(90deg,#2a0b7a,#3339c8,#0fb7ff)] text-xs uppercase tracking-[0.12em] text-white sm:text-sm">
             <tr>
               {cols.map(([c, align]) => (
                 <th key={c} scope="col" className={`px-2 py-4 font-semibold ${align}`}>

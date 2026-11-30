@@ -1,15 +1,15 @@
 /* ---------- Mizvo neon system ---------- */
 :root {
-  --neon-pink: #ff4fd8;
-  --neon-magenta: #d946ef;
+  --neon-pink: #ff2bf1;
+  --neon-magenta: #d63ee0;
   --neon-violet: #7c3aed;
   --neon-blue: #3b5bff;
-  --neon-cyan: #3ee8ff;
+  --neon-cyan: #12c8ff;
 }
 
 /* Wordmark gradient, matches the logo (magenta -> violet -> blue) */
 .neon-brand {
-  background: linear-gradient(90deg, #ff3de6 0%, #c026d3 30%, #7c3aed 62%, #3b5bff 100%);
+  background: linear-gradient(90deg, #ff3de6 0%, #b31fcf 30%, #7c3aed 62%, #3b5bff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -22,18 +22,18 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 10px rgba(217, 70, 239, 0.6)) drop-shadow(0 0 22px rgba(62, 232, 255, 0.35));
+  filter: drop-shadow(0 0 10px rgba(217, 70, 239, 0.6)) drop-shadow(0 0 22px rgba(18,200,255, 0.35));
   animation: neon-shift 6s ease-in-out infinite;
 }
 
 .neon-text {
-  text-shadow: 0 0 6px rgba(255, 255, 255, 0.5), 0 0 14px rgba(217, 70, 239, 0.75), 0 0 32px rgba(168, 85, 247, 0.55), 0 0 54px rgba(62, 232, 255, 0.3);
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.5), 0 0 14px rgba(217, 70, 239, 0.75), 0 0 32px rgba(168, 85, 247, 0.55), 0 0 54px rgba(18,200,255, 0.3);
 }
 .neon-text-pink {
-  text-shadow: 0 0 6px rgba(255, 79, 216, 0.9), 0 0 18px rgba(255, 79, 216, 0.6), 0 0 36px rgba(217, 70, 239, 0.45);
+  text-shadow: 0 0 6px rgba(255,43,241, 0.9), 0 0 18px rgba(255,43,241, 0.6), 0 0 36px rgba(217, 70, 239, 0.45);
 }
 .neon-text-cyan {
-  text-shadow: 0 0 6px rgba(62, 232, 255, 0.9), 0 0 18px rgba(62, 232, 255, 0.55);
+  text-shadow: 0 0 6px rgba(18,200,255, 0.9), 0 0 18px rgba(18,200,255, 0.55);
 }
 
 .neon-flicker {
@@ -41,12 +41,12 @@
 }
 
 .neon-box {
-  box-shadow: 0 0 0 1px rgba(255, 79, 216, 0.3), 0 0 18px rgba(217, 70, 239, 0.32), 0 0 42px rgba(62, 232, 255, 0.16), inset 0 0 24px rgba(168, 85, 247, 0.12);
+  box-shadow: 0 0 0 1px rgba(255,43,241, 0.3), 0 0 18px rgba(217, 70, 239, 0.32), 0 0 42px rgba(18,200,255, 0.16), inset 0 0 24px rgba(168, 85, 247, 0.12);
   transition: box-shadow 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
 }
 .neon-box:hover {
-  border-color: rgba(62, 232, 255, 0.85);
-  box-shadow: 0 0 0 1px rgba(62, 232, 255, 0.6), 0 0 26px rgba(255, 79, 216, 0.55), 0 0 60px rgba(62, 232, 255, 0.35), inset 0 0 30px rgba(168, 85, 247, 0.2);
+  border-color: rgba(18,200,255, 0.85);
+  box-shadow: 0 0 0 1px rgba(18,200,255, 0.6), 0 0 26px rgba(255,43,241, 0.55), 0 0 60px rgba(18,200,255, 0.35), inset 0 0 30px rgba(168, 85, 247, 0.2);
 }
 
 .neon-pulse {
@@ -68,10 +68,61 @@
   20%, 24%, 55% { opacity: 0.6; }
 }
 @keyframes neon-pulse {
-  0%, 100% { box-shadow: 0 0 14px rgba(255, 79, 216, 0.45), 0 0 34px rgba(124, 58, 237, 0.3); }
-  50% { box-shadow: 0 0 24px rgba(62, 232, 255, 0.6), 0 0 60px rgba(255, 79, 216, 0.4); }
+  0%, 100% { box-shadow: 0 0 14px rgba(255,43,241, 0.45), 0 0 34px rgba(124, 58, 237, 0.3); }
+  50% { box-shadow: 0 0 24px rgba(18,200,255, 0.6), 0 0 60px rgba(255,43,241, 0.4); }
+}
+
+/* Primary neon button: logo gradient + glow */
+.neon-btn {
+  position: relative;
+  color: #fff;
+  background: linear-gradient(90deg, #ff0bff, #9810b4 45%, #3339c8 80%, #0fb7ff);
+  background-size: 200% 100%;
+  box-shadow: 0 0 16px rgba(255, 11, 255, 0.55), 0 0 36px rgba(51, 57, 200, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  transition: background-position 0.5s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+.neon-btn:hover {
+  background-position: 100% 0;
+  box-shadow: 0 0 24px rgba(255, 11, 255, 0.75), 0 0 60px rgba(15, 183, 255, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+
+/* Aurora blobs */
+.aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.55;
+  animation: aurora-drift 16s ease-in-out infinite alternate;
+}
+.aurora-1 { width: 46vw; height: 46vw; left: -12vw; top: -10vw; background: #ff0bff; opacity: 0.35; }
+.aurora-2 { width: 40vw; height: 40vw; right: -10vw; top: 10vh; background: #3339c8; animation-delay: -5s; }
+.aurora-3 { width: 34vw; height: 34vw; left: 30vw; bottom: -14vw; background: #0fb7ff; opacity: 0.3; animation-delay: -10s; }
+@keyframes aurora-drift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(6vw, 4vh) scale(1.12); }
+  100% { transform: translate(-4vw, -3vh) scale(0.95); }
+}
+
+/* Rotating conic neon ring */
+.neon-ring {
+  background: conic-gradient(from 0deg, #ff0bff, #9810b4, #3339c8, #0fb7ff, transparent 70%, #ff0bff);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  filter: drop-shadow(0 0 10px #ff0bff) drop-shadow(0 0 22px #3339c8);
+}
+
+/* Infinite marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .neon-gradient-text, .neon-flicker, .neon-pulse { animation: none; }
+  .neon-gradient-text, .neon-flicker, .neon-pulse, .aurora, .marquee-track { animation: none; }
 }
+
+html { scroll-padding-top: 96px; }

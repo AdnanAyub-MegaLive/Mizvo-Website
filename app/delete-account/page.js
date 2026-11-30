@@ -14,11 +14,11 @@ const steps = [
 
 export default function Page() {
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[linear-gradient(130deg,#0a0322_0%,#2b0a6e_42%,#5b21e6_70%,#1fb6ff_100%)] px-3 py-4 text-white min-[380px]:px-4 sm:px-8 sm:py-6 lg:py-10">
+    <main className="min-h-screen overflow-x-hidden bg-[linear-gradient(130deg,#070826_0%,#2a0b7a_42%,#3339c8_70%,#0fb7ff_100%)] px-3 py-4 text-white min-[380px]:px-4 sm:px-8 sm:py-6 lg:py-10">
       <SubpageNav className="mx-auto mb-5 max-w-295 sm:mb-8" />
       <div className="mx-auto max-w-295 space-y-7">
-        <Reveal as="header" className="neon-box rounded-3xl border border-[#ff4fd8] bg-[#0a0320] px-4 py-8 text-center sm:rounded-4xl sm:p-12">
-          <p className="mb-3 text-[10px] font-black uppercase tracking-[0.22em] text-[#ff4fd8] sm:text-xs sm:tracking-[0.3em]">Account</p>
+        <Reveal as="header" className="neon-box rounded-3xl border border-[#ff2bf1] bg-[#070826] px-4 py-8 text-center sm:rounded-4xl sm:p-12">
+          <p className="mb-3 text-[10px] font-black uppercase tracking-[0.22em] text-[#ff2bf1] sm:text-xs sm:tracking-[0.3em]">Account</p>
           <h1 className="neon-text text-[clamp(30px,9vw,64px)] font-black leading-[1.05]">
             Delete your <span className="neon-gradient-text">Mizvo Live</span> account
           </h1>
@@ -26,7 +26,7 @@ export default function Page() {
             This page explains how to delete your Mizvo Live app account and what happens to your data.
           </p>
         </Reveal>
-        <Reveal as="section" delay={0.1} className="rounded-2xl border border-[#c026d3]/35 bg-[#0d0428] p-4 min-[380px]:p-5 sm:rounded-3xl sm:p-8">
+        <Reveal as="section" delay={0.1} className="rounded-2xl border border-[#b31fcf]/35 bg-[#0b0b30] p-4 min-[380px]:p-5 sm:rounded-3xl sm:p-8">
           <div className="space-y-7 sm:space-y-8">
             {steps.map(([title, text], i) => (
               <Reveal key={title} y={20} x={-20} delay={0.15 + i * 0.08}>

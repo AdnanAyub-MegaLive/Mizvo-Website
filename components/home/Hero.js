@@ -2,37 +2,98 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { Float, ease } from "../Motion";
 
-const PLAY_URL = "https://play.google.com/store/apps/details?id=com.megachat.megalive";
+export const PLAY_URL = "https://play.google.com/store/apps/details?id=com.megachat.megalive";
 
 const navLinks = [
   ["#home", "Home"],
   ["#overview", "Overview"],
-  ["#about", "About us"],
-  ["/privacy-policy", "Privacy & Policies"],
+  ["#features", "Features"],
+  ["#about", "About"],
+  ["/privacy-policy", "Privacy"],
   ["/terms", "Terms"],
 ];
 
 const mobileLinks = [
   ["#home", "Home"],
   ["#overview", "Overview"],
+  ["#features", "Features"],
   ["#about", "About us"],
   ["/privacy-policy", "Privacy & Policies"],
   ["/terms", "Terms & Conditions"],
   ["/delete-account", "Delete account"],
 ];
 
-const stores = ["Apple Store", "Google Play", "Huawei", "Android"];
-
-const orbits = [
-  ["💬", "left-6 top-[52px]"],
-  ["💝", "right-6 top-[118px]"],
-  ["🎤", "bottom-[120px] left-1"],
-  ["✨", "bottom-[58px] right-14"],
+const stores = [
+  ["Apple Store", "", "#"],
+  ["Google Play", "", PLAY_URL],
+  ["Huawei", "", "#"],
+  ["Android", "", "#"],
 ];
+
+/* ---------- Floating glass header ---------- */
+function Header({ onMenu, open }) {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 24);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+
+  return (
+    <motion.header
+      initial={{ y: -80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.7, ease }}
+      className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6"
+    >
+      <nav
+        aria-label="Main navigation"
+        className={`mx-auto flex max-w-300 items-center justify-between gap-6 rounded-full border px-3 py-2 transition-all duration-500 sm:px-4 ${
+          scrolled
+            ? "border-[#ff2bf1]/35 bg-[#070826]/75 shadow-[0_0_30px_rgba(255,43,241,0.25),0_10px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+            : "border-white/10 bg-white/5 backdrop-blur-md"
+        }`}
+      >
+        <a className="flex items-center gap-2.5" href="#home">
+          <Image alt="Mizvo Live logo" width={512} height={512} priority className="neon-pulse h-10 w-10 shrink-0 rounded-full" src="/assets/mizvo-icon.png" />
+          <span className="neon-brand text-xl font-black tracking-tight">Mizvo Live</span>
+        </a>
+        <div className="flex items-center gap-1 text-[13px] font-bold max-[960px]:hidden">
+          {navLinks.map(([href, label]) => (
+            <Link key={href} href={href} className="rounded-full px-4 py-2 text-white/75 transition hover:bg-white/10 hover:text-white hover:[text-shadow:0_0_12px_#ff2bf1]">
+              {label}
+            </Link>
+          ))}
+        </div>
+        <a
+          href={PLAY_URL}
+          className="neon-btn rounded-full px-5 py-2.5 text-xs font-black uppercase tracking-wider text-white max-[960px]:hidden"
+        >
+          Download
+        </a>
+        <button
+          type="button"
+          onClick={onMenu}
+          className="hidden h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/5 max-[960px]:grid"
+          aria-label="Open navigation menu"
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+        >
+          <span className="grid gap-1.5" aria-hidden="true">
+            <span className="block h-0.5 w-5 rounded-full bg-[#ff2bf1] shadow-[0_0_6px_#ff2bf1]" />
+            <span className="block h-0.5 w-3.5 justify-self-end rounded-full bg-[#12c8ff] shadow-[0_0_6px_#12c8ff]" />
+            <span className="block h-0.5 w-5 rounded-full bg-[#ff2bf1] shadow-[0_0_6px_#ff2bf1]" />
+          </span>
+        </button>
+      </nav>
+    </motion.header>
+  );
+}
 
 function MobileMenu({ open, onClose }) {
   return (
@@ -42,7 +103,7 @@ function MobileMenu({ open, onClose }) {
           <motion.button
             type="button"
             aria-label="Close navigation menu"
-            className="absolute inset-0 bg-[#07021a]/75 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#05061c]/80 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -54,41 +115,32 @@ function MobileMenu({ open, onClose }) {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.5, ease }}
-            className="absolute right-0 top-0 flex h-full w-[min(86vw,360px)] flex-col border-l border-[#3ee8ff]/35 bg-[radial-gradient(circle_at_100%_0%,rgba(124,58,237,0.18),transparent_34%),linear-gradient(180deg,#0a0322,#180748)] p-6 text-white shadow-[-25px_0_70px_rgba(7,2,26,0.55)]"
+            className="absolute right-0 top-0 flex h-full w-[min(86vw,360px)] flex-col border-l border-[#ff2bf1]/40 bg-[radial-gradient(circle_at_100%_0%,rgba(255,43,241,0.22),transparent_40%),radial-gradient(circle_at_0%_100%,rgba(18,200,255,0.18),transparent_40%),#070826] p-6 text-white shadow-[-20px_0_60px_rgba(255,43,241,0.2)]"
           >
-            <div className="flex items-center justify-between border-b border-white/15 pb-5">
-              <span className="text-sm font-black uppercase tracking-wider text-[#3ee8ff]">Navigation</span>
+            <div className="flex items-center justify-between border-b border-white/10 pb-5">
+              <span className="flex items-center gap-2">
+                <Image alt="" width={512} height={512} className="h-8 w-8 rounded-full" src="/assets/mizvo-icon.png" />
+                <span className="neon-brand text-lg font-black">Mizvo Live</span>
+              </span>
               <button
                 type="button"
                 onClick={onClose}
-                className="grid h-10 w-10 place-items-center rounded-full border border-white/25 bg-white/10 text-2xl transition hover:rotate-90 hover:bg-white/20"
+                className="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/5 text-2xl transition hover:rotate-90 hover:border-[#ff2bf1]"
                 aria-label="Close navigation menu"
               >
                 ×
               </button>
             </div>
-            <nav className="mt-8 grid gap-3" aria-label="Mobile navigation">
+            <nav className="mt-8 grid gap-2.5" aria-label="Mobile navigation">
               {mobileLinks.map(([href, label], i) => (
-                <motion.div
-                  key={href}
-                  initial={{ opacity: 0, x: 32 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.15 + i * 0.06, duration: 0.4 }}
-                >
-                  <Link
-                    onClick={onClose}
-                    className="block rounded-2xl border border-white/15 bg-white/8 px-5 py-4 text-lg font-black transition duration-300 hover:translate-x-1 hover:border-[#3ee8ff]/60 hover:bg-white/15"
-                    href={href}
-                  >
+                <motion.div key={href} initial={{ opacity: 0, x: 32 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.12 + i * 0.05 }}>
+                  <Link onClick={onClose} href={href} className="neon-box block rounded-2xl border border-white/10 bg-white/5 px-5 py-3.5 text-base font-black">
                     {label}
                   </Link>
                 </motion.div>
               ))}
             </nav>
-            <a
-              className="mt-auto flex min-h-12 items-center justify-center rounded-full border border-[#f5a3ff] bg-[#d946ef] px-6 text-sm font-black uppercase tracking-wider text-[#0a0322] shadow-[0_12px_30px_rgba(7,2,26,0.35)] transition hover:-translate-y-0.5 hover:bg-[#e879f9]"
-              href={PLAY_URL}
-            >
+            <a className="neon-btn mt-auto flex min-h-12 items-center justify-center rounded-full text-sm font-black uppercase tracking-wider" href={PLAY_URL}>
               Download
             </a>
           </motion.aside>
@@ -98,152 +150,142 @@ function MobileMenu({ open, onClose }) {
   );
 }
 
+/* ---------- Hero ---------- */
+const liveChips = [
+  ["🎤", "Party Room", "1.2K listening", "left-0 top-[18%] max-[560px]:-left-2"],
+  ["💝", "Gift sent!", "Rose × 99", "-right-2 top-[42%]"],
+  ["🔥", "Trending", "Voice battle", "bottom-[12%] left-[4%]"],
+];
+
 export default function Hero() {
   const [open, setOpen] = useState(false);
-  const titleLines = ["Make friends", "through your", "voice"];
-  const lineClass = (i) => (i === 2 ? "block neon-gradient-text" : "block neon-text");
+  const { scrollY } = useScroll();
+  const phoneY = useTransform(scrollY, [0, 600], [0, 90]);
+  const bgY = useTransform(scrollY, [0, 600], [0, 160]);
 
   return (
-    <section
-      id="home"
-      className="relative min-h-220 overflow-hidden bg-[radial-gradient(circle_at_21%_30%,rgba(255,255,255,0.24),transparent_10%),radial-gradient(circle_at_71%_20%,rgba(168,85,247,0.38),transparent_22%),linear-gradient(130deg,#0a0322_0%,#2b0a6e_42%,#5b21e6_70%,#1fb6ff_100%)] bg-size-[180%_180%] px-[clamp(22px,5vw,82px)] pb-30 pt-7 after:absolute after:bottom-[-18vw] after:right-[-18vw] after:h-[52vw] after:w-[52vw] after:rounded-full after:bg-white/15 after:blur-xl max-[900px]:min-h-0 max-[900px]:pb-24 max-[560px]:px-4.5 max-[560px]:pb-20 max-[560px]:pt-5"
-    >
-      <motion.div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_21%_30%,rgba(255,255,255,0.24),transparent_10%),radial-gradient(circle_at_71%_20%,rgba(168,85,247,0.38),transparent_22%),linear-gradient(130deg,#0a0322_0%,#2b0a6e_42%,#5b21e6_70%,#1fb6ff_100%)] bg-size-[180%_180%]"
-        animate={{ backgroundPosition: ["0% 0%", "100% 100%", "0% 0%"] }}
-        transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-      />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-size-[96px_96px] opacity-25 mask-[linear-gradient(to_bottom,#000_0%,transparent_82%)]" />
+    <section id="home" className="relative min-h-svh overflow-hidden bg-[#070826] px-[clamp(20px,5vw,80px)] pb-24 pt-32 max-[560px]:pt-28">
+      <Header onMenu={() => setOpen(true)} open={open} />
 
-      <motion.nav
-        initial={{ opacity: 0, y: -24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease }}
-        className="site-header relative z-10 mx-auto flex max-w-295 items-center justify-between gap-6 max-[900px]:items-start"
-        aria-label="Main navigation"
-      >
-        <a className="flex items-center gap-3 font-black" href="#home">
-          <Image alt="Mizvo Live logo" width={512} height={512} priority className="neon-pulse h-12 w-12 shrink-0 rounded-full object-contain" src="/assets/mizvo-icon.png" />
-          <span className="neon-brand text-2xl font-black tracking-tight max-[560px]:text-xl">Mizvo Live</span>
-        </a>
-        <div className="flex items-center gap-[clamp(18px,4vw,56px)] text-xs font-black uppercase max-[900px]:hidden">
-          {navLinks.map(([href, label]) => (
-            <Link key={href} className="nav-link" href={href}>
-              {label}
-            </Link>
-          ))}
-        </div>
-        <a
-          className="inline-flex min-h-10.5 min-w-32 items-center justify-center neon-pulse rounded-full border border-[#ff4fd8]/80 bg-[#0a0322]/45 px-6 text-xs font-black uppercase shadow-[0_12px_35px_rgba(10,3,34,0.3)] backdrop-blur-xl transition hover:bg-[#d946ef] max-[900px]:hidden"
-          href={PLAY_URL}
-        >
-          Download
-        </a>
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className="hidden h-11 w-11 shrink-0 place-items-center rounded-full border border-white/35 bg-[#0a0322]/45 shadow-[0_12px_30px_rgba(10,3,34,0.3)] backdrop-blur-xl transition hover:border-[#3ee8ff] hover:bg-white/15 max-[900px]:grid"
-          aria-label="Open navigation menu"
-          aria-expanded={open}
-          aria-controls="mobile-navigation"
-        >
-          <span className="grid gap-1.5" aria-hidden="true">
-            <span className="block h-0.5 w-5 rounded-full bg-white" />
-            <span className="block h-0.5 w-5 rounded-full bg-white" />
-            <span className="block h-0.5 w-5 rounded-full bg-white" />
-          </span>
-        </button>
-      </motion.nav>
+      {/* Aurora blobs in the logo colours */}
+      <motion.div style={{ y: bgY }} className="pointer-events-none absolute inset-0">
+        <div className="aurora aurora-1" />
+        <div className="aurora aurora-2" />
+        <div className="aurora aurora-3" />
+      </motion.div>
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-size-[64px_64px] mask-[radial-gradient(ellipse_at_center,#000_20%,transparent_75%)]" />
 
-      <div className="relative z-10 mx-auto mt-28 grid max-w-295 grid-cols-[minmax(0,1fr)_minmax(320px,0.8fr)] items-center gap-[clamp(36px,6vw,96px)] max-[900px]:mt-17.5 max-[900px]:grid-cols-1">
-        <div className="max-w-170">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
+      <div className="relative z-10 mx-auto grid max-w-300 grid-cols-[minmax(0,1.05fr)_minmax(320px,0.95fr)] items-center gap-[clamp(32px,5vw,80px)] max-[960px]:grid-cols-1">
+        <div>
+          <motion.span
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="neon-text-cyan mb-5 text-[13px] font-extrabold uppercase text-[#3ee8ff]"
+            transition={{ delay: 0.2 }}
+            className="inline-flex items-center gap-2 rounded-full border border-[#12c8ff]/40 bg-[#12c8ff]/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#12c8ff]"
           >
-            Voice rooms, gifts, friends, and pure live energy
-          </motion.p>
-          <h1 className="m-0 text-[clamp(52px,8vw,104px)] font-black leading-[0.94] max-[560px]:text-[52px]">
-            {titleLines.map((line, i) => (
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ff2bf1]" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#ff2bf1]" />
+            </span>
+            Voice rooms, gifts, friends &amp; pure live energy
+          </motion.span>
+
+          <h1 className="mt-7 text-[clamp(48px,7.4vw,100px)] font-black leading-[0.95] tracking-tight">
+            {[
+              ["Make friends", "neon-text"],
+              ["through your", "neon-text"],
+              ["voice.", "neon-gradient-text"],
+            ].map(([line, cls], i) => (
               <span key={line} className="-mx-6 -my-3 block overflow-hidden px-6 py-3">
-                <motion.span
-                  className={lineClass(i)}
-                  initial={{ y: "110%" }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 0.9, delay: 0.3 + i * 0.12, ease }}
-                >
+                <motion.span className={`block ${cls}`} initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.3 + i * 0.12, ease }}>
                   {line}
                 </motion.span>
               </span>
             ))}
           </h1>
+
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.75 }}
-            className="mb-11 mt-7 max-w-147.5 text-[clamp(16px,2vw,20px)] leading-[1.7] text-white/85"
+            transition={{ delay: 0.75, duration: 0.7 }}
+            className="mt-6 max-w-140 text-[clamp(16px,1.8vw,19px)] leading-[1.7] text-white/75"
           >
             Mizvo Live brings real-time voice rooms, playful gifts, and warm communities into one electric social stage.
           </motion.p>
-          <div id="download" className="flex flex-wrap gap-4">
-            {stores.map((s, i) => (
+
+          <div id="download" className="mt-9 grid max-w-160 grid-cols-2 gap-3 xl:grid-cols-4">
+            {stores.map(([s, , href], i) => (
               <motion.a
                 key={s}
+                href={href}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.9 + i * 0.08 }}
-                whileHover={{ y: -4, scale: 1.03 }}
-                className="inline-flex min-h-10.5 min-w-36.25 items-center justify-center neon-box rounded-xl border border-[#3ee8ff]/60 bg-[#0a0322]/40 px-5 font-black shadow-[0_12px_35px_rgba(10,3,34,0.3)] backdrop-blur-xl transition-colors hover:border-[#e879f9] hover:bg-[#5b21e6]/70 max-[560px]:min-w-[calc(50%-8px)]"
-                href={s === "Google Play" ? PLAY_URL : "#"}
+                transition={{ delay: 0.9 + i * 0.08 }}
+                whileHover={{ y: -4 }}
+                className={`flex min-h-12 items-center justify-center whitespace-nowrap rounded-2xl px-4 text-sm font-black ${
+                  i === 1 ? "neon-btn" : "neon-box border border-white/15 bg-white/5 backdrop-blur-xl"
+                }`}
               >
                 {s}
               </motion.a>
             ))}
           </div>
+
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3 }} className="mt-10 flex items-center gap-4">
+            <div className="flex -space-x-3">
+              {["😎", "🥰", "🤩", "😄"].map((e) => (
+                <span key={e} className="grid h-10 w-10 place-items-center rounded-full border-2 border-[#070826] bg-[linear-gradient(135deg,#ff2bf1,#3339c8)] text-lg">
+                  {e}
+                </span>
+              ))}
+            </div>
+            <p className="text-sm text-white/70">
+              <strong className="neon-text-pink text-white">10M+</strong> possible friends waiting to talk
+            </p>
+          </motion.div>
         </div>
 
-        <div className="relative grid min-h-140 place-items-center max-[900px]:min-h-115 max-[560px]:min-h-97.5" aria-hidden="true">
+        {/* Phone with neon rings */}
+        <div className="relative grid min-h-150 place-items-center max-[960px]:min-h-120 max-[560px]:min-h-100" aria-hidden="true">
           <motion.div
-            className="absolute h-102.5 w-102.5 rounded-full border-2 border-[#ff4fd8]/60 shadow-[0_0_30px_rgba(255,79,216,0.5),0_0_60px_rgba(62,232,255,0.25),inset_0_0_80px_rgba(168,85,247,0.25)]"
-            animate={{ scale: [1, 1.06, 1], rotate: 360 }}
-            transition={{ scale: { duration: 6, repeat: Infinity }, rotate: { duration: 40, repeat: Infinity, ease: "linear" } }}
+            className="neon-ring absolute aspect-square w-[min(100%,500px)] rounded-full"
+            animate={{ rotate: 360 }}
+            transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
           />
-          <div className="absolute h-71.25 w-71.25 rounded-full bg-[radial-gradient(circle,rgba(217,70,239,0.26),transparent_65%)] blur-[2px]" />
-          <motion.div
-            className="relative z-10 w-[min(100%,430px)]"
-            initial={{ opacity: 0, y: 80, rotate: 6 }}
-            animate={{ opacity: 1, y: [0, -14, 0], rotate: 0 }}
-            transition={{
-              opacity: { duration: 0.9, delay: 0.4 },
-              rotate: { duration: 0.9, delay: 0.4, ease },
-              y: { duration: 6, delay: 1.3, repeat: Infinity, ease: "easeInOut" },
-            }}
-          >
-            <Image alt="" width={540} height={650} priority className="w-full drop-shadow-[0_44px_46px_rgba(24,12,104,0.34)]" src="/assets/chat-rooms.png" />
-          </motion.div>
-          {orbits.map(([emoji, pos], i) => (
-            <Float
-              key={emoji}
-              delay={0.8 + i * 0.15}
-              duration={3.5 + i * 0.6}
-              className={`absolute z-20 grid h-16 w-16 place-items-center neon-box rounded-[20px] border border-[#ff4fd8]/60 bg-white/10 text-3xl shadow-[0_18px_42px_rgba(20,10,90,0.18)] backdrop-blur-xl max-[560px]:h-13 max-[560px]:w-13 max-[560px]:text-2xl ${pos}`}
+          <div className="absolute aspect-square w-[min(78%,390px)] rounded-full border border-[#12c8ff]/40 shadow-[0_0_40px_rgba(18,200,255,0.35),inset_0_0_40px_rgba(18,200,255,0.2)]" />
+          <motion.div style={{ y: phoneY }} className="relative z-10 w-[min(76%,380px)]">
+            <motion.div
+              initial={{ opacity: 0, y: 80, rotate: -6 }}
+              animate={{ opacity: 1, y: [0, -14, 0], rotate: 0 }}
+              transition={{ opacity: { duration: 0.9, delay: 0.4 }, rotate: { duration: 0.9, delay: 0.4, ease }, y: { duration: 6, delay: 1.3, repeat: Infinity, ease: "easeInOut" } }}
             >
-              {emoji}
+              <Image alt="" width={540} height={712} priority className="w-full drop-shadow-[0_0_40px_rgba(255,43,241,0.45)]" src="/assets/chat-rooms.png" />
+            </motion.div>
+          </motion.div>
+          {liveChips.map(([icon, title, sub, pos], i) => (
+            <Float key={title} delay={1 + i * 0.2} duration={4 + i * 0.7} className={`absolute z-20 ${pos}`}>
+              <span className="neon-box flex items-center gap-3 rounded-2xl border border-white/15 bg-[#070826]/70 px-3.5 py-2.5 backdrop-blur-xl">
+                <span className="grid h-9 w-9 place-items-center rounded-xl bg-[linear-gradient(135deg,#ff2bf1,#3339c8)] text-lg">{icon}</span>
+                <span className="text-left leading-tight">
+                  <span className="block text-sm font-black">{title}</span>
+                  <span className="block text-xs text-white/60">{sub}</span>
+                </span>
+              </span>
             </Float>
           ))}
         </div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.2, delay: 0.6 }}
-        className="pointer-events-none absolute bottom-9 left-1/2 -translate-x-1/2 whitespace-nowrap text-[clamp(72px,16vw,230px)] font-black leading-[0.8] text-transparent [-webkit-text-stroke:1px_rgba(255,79,216,0.4)] [text-shadow:0_0_30px_rgba(217,70,239,0.35)]"
+      <motion.a
+        href="#overview"
+        aria-label="Scroll down"
+        className="absolute bottom-6 left-1/2 z-10 grid h-11 w-7 -translate-x-1/2 justify-items-center rounded-full border-2 border-white/30 pt-2"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.6 }}
       >
-        Mizvo Live
-      </motion.div>
+        <motion.span className="h-2 w-1 rounded-full bg-[#ff2bf1] shadow-[0_0_8px_#ff2bf1]" animate={{ y: [0, 12, 0] }} transition={{ duration: 1.6, repeat: Infinity }} />
+      </motion.a>
       <div className="neon-line pointer-events-none absolute bottom-0 left-0 right-0" />
 
       <MobileMenu open={open} onClose={() => setOpen(false)} />
