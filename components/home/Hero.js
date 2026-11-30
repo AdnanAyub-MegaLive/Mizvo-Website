@@ -115,7 +115,7 @@ function MobileMenu({ open, onClose }) {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.5, ease }}
-            className="absolute right-0 top-0 flex h-full w-[min(86vw,360px)] flex-col border-l border-[#ff2bf1]/40 bg-[radial-gradient(circle_at_100%_0%,rgba(255,43,241,0.22),transparent_40%),radial-gradient(circle_at_0%_100%,rgba(18,200,255,0.18),transparent_40%),#070826] p-6 text-white shadow-[-20px_0_60px_rgba(255,43,241,0.2)]"
+            className="absolute right-0 top-0 flex h-full w-[min(86vw,360px)] flex-col border-l border-[#ff2bf1]/40 bg-[#070826] bg-[radial-gradient(circle_at_100%_0%,rgba(255,43,241,0.22),transparent_40%),radial-gradient(circle_at_0%_100%,rgba(18,200,255,0.18),transparent_40%)] p-6 text-white shadow-[-20px_0_60px_rgba(255,43,241,0.2)]"
           >
             <div className="flex items-center justify-between border-b border-white/10 pb-5">
               <span className="flex items-center gap-2">

@@ -127,7 +127,7 @@ export function Features() {
   const f = features[active];
 
   return (
-    <section id="features" className="relative overflow-hidden bg-[radial-gradient(circle_at_80%_30%,rgba(51,57,200,0.35),transparent_40%),radial-gradient(circle_at_10%_80%,rgba(255,11,255,0.2),transparent_40%),#070826] px-[clamp(20px,5vw,80px)] py-28">
+    <section id="features" className="relative overflow-hidden bg-[#070826] bg-[radial-gradient(circle_at_80%_30%,rgba(51,57,200,0.35),transparent_40%),radial-gradient(circle_at_10%_80%,rgba(255,11,255,0.2),transparent_40%)] px-[clamp(20px,5vw,80px)] py-28">
       <div className="mx-auto grid max-w-300 grid-cols-[minmax(0,1fr)_minmax(300px,0.9fr)] items-center gap-[clamp(32px,6vw,96px)] max-[960px]:grid-cols-1">
         <div>
           <SectionTitle center={false} eyebrow="Features" title="Built for" accent="live energy." />

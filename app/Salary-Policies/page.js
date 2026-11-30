@@ -11,7 +11,7 @@ export default function Page() {
         <SubpageNav className="mb-5 sm:mb-8" buttonClass="bg-white/10 hover:border-[#12c8ff] hover:bg-white/15" />
         <Reveal
           as="header"
-          className="neon-box relative overflow-hidden rounded-3xl border border-[#12c8ff]/55 bg-[radial-gradient(circle_at_84%_12%,rgba(124,58,237,0.30),transparent_28%),radial-gradient(circle_at_12%_105%,rgba(217,70,239,0.28),transparent_35%),#070826] px-4 py-9 text-center shadow-[0_24px_70px_rgba(7,2,26,0.35)] min-[380px]:px-5 sm:rounded-4xl sm:p-12"
+          className="neon-box relative overflow-hidden rounded-3xl border border-[#12c8ff]/55 bg-[#070826] bg-[radial-gradient(circle_at_84%_12%,rgba(124,58,237,0.30),transparent_28%),radial-gradient(circle_at_12%_105%,rgba(217,70,239,0.28),transparent_35%)] px-4 py-9 text-center shadow-[0_24px_70px_rgba(7,2,26,0.35)] min-[380px]:px-5 sm:rounded-4xl sm:p-12"
         >
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-size-[72px_72px] opacity-30" />
           <div className="relative">
@@ -43,7 +43,7 @@ export default function Page() {
 
         <Reveal
           as="section"
-          className="mt-7 rounded-2xl border border-[#ff2bf1]/45 bg-[radial-gradient(circle_at_92%_15%,rgba(217,70,239,0.24),transparent_28%),#0b0b30] p-5 shadow-[0_20px_55px_rgba(7,2,26,0.25)] sm:mt-8 sm:rounded-3xl sm:p-7"
+          className="mt-7 rounded-2xl border border-[#ff2bf1]/45 bg-[#0b0b30] bg-[radial-gradient(circle_at_92%_15%,rgba(217,70,239,0.24),transparent_28%)] p-5 shadow-[0_20px_55px_rgba(7,2,26,0.25)] sm:mt-8 sm:rounded-3xl sm:p-7"
           aria-labelledby="room-owner-reward"
         >
           <p className="text-[10px] font-black uppercase tracking-[0.22em] text-[#12c8ff] sm:text-xs">Room policy</p>
@@ -56,7 +56,7 @@ export default function Page() {
         <Reveal
           as="section"
           delay={0.1}
-          className="mt-5 rounded-2xl border border-[#12c8ff]/40 bg-[radial-gradient(circle_at_8%_8%,rgba(124,58,237,0.21),transparent_28%),#0b0b30] p-5 shadow-[0_20px_55px_rgba(7,2,26,0.25)] sm:mt-6 sm:rounded-3xl sm:p-7"
+          className="mt-5 rounded-2xl border border-[#12c8ff]/40 bg-[#0b0b30] bg-[radial-gradient(circle_at_8%_8%,rgba(124,58,237,0.21),transparent_28%)] p-5 shadow-[0_20px_55px_rgba(7,2,26,0.25)] sm:mt-6 sm:rounded-3xl sm:p-7"
           aria-labelledby="game-rewards"
         >
           <p className="text-[10px] font-black uppercase tracking-[0.22em] text-[#12c8ff] sm:text-xs">Game policy</p>

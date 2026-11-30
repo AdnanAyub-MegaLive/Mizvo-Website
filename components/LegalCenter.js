@@ -27,7 +27,7 @@ export default function LegalCenter({ initial = "privacy" }) {
       <div className="mx-auto max-w-295 space-y-7">
         <Reveal
           as="header"
-          className="neon-box overflow-hidden rounded-3xl border border-[#b31fcf]/60 bg-[radial-gradient(circle_at_50%_0%,rgba(147,51,234,0.42),transparent_55%),#070826] px-4 py-8 text-center min-[380px]:px-5 sm:rounded-4xl sm:p-12"
+          className="neon-box overflow-hidden rounded-3xl border border-[#b31fcf]/60 bg-[#070826] bg-[radial-gradient(circle_at_50%_0%,rgba(147,51,234,0.42),transparent_55%)] px-4 py-8 text-center min-[380px]:px-5 sm:rounded-4xl sm:p-12"
         >
           <p className="mb-3 text-[10px] font-black uppercase tracking-[0.22em] text-[#ff2bf1] sm:text-xs sm:tracking-[0.3em]">Legal center</p>
           <h1 className="neon-text wrap-break-word text-[clamp(30px,9vw,72px)] font-black leading-[1.02]">
