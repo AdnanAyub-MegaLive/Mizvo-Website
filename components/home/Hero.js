@@ -121,6 +121,30 @@ function Header({ onMenu, open }) {
 }
 
 function MobileMenu({ open, onClose }) {
+  // Lock page scroll and allow Escape to close while the menu is open.
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, onClose]);
+
+  // Same-page anchors: close first, then scroll once the panel has slid away.
+  const go = (e, href) => {
+    if (!href.startsWith("#")) return onClose();
+    e.preventDefault();
+    onClose();
+    setTimeout(() => {
+      document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+      history.replaceState(null, "", href);
+    }, 320);
+  };
+
   return (
     <AnimatePresence>
       {open && (
@@ -159,7 +183,7 @@ function MobileMenu({ open, onClose }) {
             <nav className="mt-8 grid gap-2.5" aria-label="Mobile navigation">
               {mobileLinks.map(([href, label], i) => (
                 <motion.div key={href} initial={{ opacity: 0, x: 32 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.12 + i * 0.05 }}>
-                  <Link onClick={onClose} href={href} className="neon-box block rounded-2xl border border-white/10 bg-white/5 px-5 py-3.5 text-base font-black">
+                  <Link onClick={(e) => go(e, href)} href={href} className="neon-box block rounded-2xl border border-white/10 bg-white/5 px-5 py-3.5 text-base font-black">
                     {label}
                   </Link>
                 </motion.div>
