@@ -78,11 +78,13 @@ export function AgencyReward() {
         {/* Connector */}
         <div className="grid place-items-center" aria-hidden="true">
           <motion.span
-            className="grid h-16 w-16 place-items-center rounded-full border border-[#ff2bf1]/60 bg-[#070826] text-3xl font-black text-[#ff2bf1] shadow-[0_0_30px_rgba(255,43,241,0.55)] max-[960px]:rotate-90"
+            className="flex h-16 w-16 items-center justify-center rounded-full border border-[#ff2bf1]/60 bg-[#070826] text-[#ff2bf1] shadow-[0_0_30px_rgba(255,43,241,0.55)] max-[960px]:rotate-90"
             animate={{ scale: [1, 1.12, 1] }}
             transition={{ duration: 2, repeat: Infinity }}
           >
-            →
+            <svg viewBox="0 0 24 24" className="h-7 w-7 drop-shadow-[0_0_6px_#ff2bf1]" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
           </motion.span>
         </div>
 
