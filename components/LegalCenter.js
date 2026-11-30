@@ -19,6 +19,7 @@ export default function LegalCenter({ initial = "privacy" }) {
   const select = (t) => {
     setActive(t.key);
     window.history.replaceState(null, "", t.path);
+    document.title = `${t.label} – Mizvo Live`;
   };
 
   return (
