@@ -177,9 +177,9 @@ function MobileMenu({ open, onClose }) {
 
 /* ---------- Hero ---------- */
 const liveChips = [
-  ["🎤", "Party Room", "1.2K listening", "left-0 top-[18%] max-[560px]:-left-2"],
-  ["💝", "Gift sent!", "Rose × 99", "-right-2 top-[42%]"],
-  ["🔥", "Trending", "Voice battle", "bottom-[12%] left-[4%]"],
+  ["🎤", "Party Room", "1.2K listening", "left-0 top-[18%] max-[560px]:left-0 max-[560px]:top-[8%]"],
+  ["💝", "Gift sent!", "Rose × 99", "-right-2 top-[42%] max-[560px]:right-0"],
+  ["🔥", "Trending", "Voice battle", "bottom-[12%] left-[4%] max-[560px]:bottom-[16%] max-[560px]:left-0"],
 ];
 
 export default function Hero() {
@@ -189,7 +189,7 @@ export default function Hero() {
   const bgY = useTransform(scrollY, [0, 600], [0, 160]);
 
   return (
-    <section id="home" className="relative min-h-svh overflow-hidden bg-[#070826] px-[clamp(20px,5vw,80px)] pb-24 pt-32 max-[560px]:pt-28">
+    <section id="home" className="relative min-h-svh overflow-hidden bg-[#070826] px-[clamp(20px,5vw,80px)] pb-24 pt-32 max-[560px]:pb-20 max-[560px]:pt-28">
       <Header onMenu={() => setOpen(true)} open={open} />
 
       {/* Aurora blobs in the logo colours */}
@@ -321,11 +321,11 @@ export default function Hero() {
           </motion.div>
           {liveChips.map(([icon, title, sub, pos], i) => (
             <Float key={title} delay={1 + i * 0.2} duration={4 + i * 0.7} className={`absolute z-20 ${pos}`}>
-              <span className="neon-box flex items-center gap-3 rounded-2xl border border-white/15 bg-[#070826]/70 px-3.5 py-2.5 backdrop-blur-xl">
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-[linear-gradient(135deg,#ff2bf1,#3339c8)] text-lg">{icon}</span>
+              <span className="neon-box flex items-center gap-3 rounded-2xl border border-white/15 bg-[#070826]/70 px-3.5 py-2.5 backdrop-blur-xl max-[560px]:gap-2 max-[560px]:rounded-xl max-[560px]:px-2 max-[560px]:py-1.5">
+                <span className="grid h-9 w-9 place-items-center rounded-xl bg-[linear-gradient(135deg,#ff2bf1,#3339c8)] text-lg max-[560px]:h-7 max-[560px]:w-7 max-[560px]:rounded-lg max-[560px]:text-sm">{icon}</span>
                 <span className="text-left leading-tight">
-                  <span className="block text-sm font-black">{title}</span>
-                  <span className="block text-xs text-white/60">{sub}</span>
+                  <span className="block text-sm font-black max-[560px]:text-xs">{title}</span>
+                  <span className="block text-xs text-white/60 max-[560px]:text-[10px]">{sub}</span>
                 </span>
               </span>
             </Float>

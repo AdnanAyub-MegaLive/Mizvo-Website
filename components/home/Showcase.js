@@ -41,32 +41,32 @@ const stats = [
 
 export function Overview() {
   return (
-    <section id="overview" className="relative bg-[#070826] px-[clamp(20px,5vw,80px)] py-24">
+    <section id="overview" className="relative bg-[#070826] px-[clamp(20px,5vw,80px)] py-24 max-[560px]:py-16">
       <SectionTitle eyebrow="Why Mizvo" title="Your voice," accent="your stage.">
         Everything you need to hang out, go live and make real friends — all in one glowing app.
       </SectionTitle>
 
-      <div className="mx-auto mt-14 grid max-w-300 grid-cols-4 gap-5 max-[960px]:grid-cols-2 max-[560px]:grid-cols-1">
+      <div className="mx-auto mt-14 grid max-w-300 grid-cols-4 gap-5 max-[960px]:grid-cols-2 max-[560px]:gap-3">
         {benefits.map(([icon, title, text, color], i) => (
           <Reveal
             as="article"
             key={title}
             delay={i * 0.1}
             whileHover={{ y: -8 }}
-            className="neon-box group relative overflow-hidden rounded-3xl border border-white/10 bg-white/4 p-7 backdrop-blur-xl"
+            className="neon-box group relative overflow-hidden rounded-3xl border border-white/10 bg-white/4 p-7 backdrop-blur-xl max-[560px]:rounded-2xl max-[560px]:p-4"
           >
             <span
               className="absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-40 blur-2xl transition-opacity duration-500 group-hover:opacity-80"
               style={{ background: color }}
             />
             <span
-              className="relative grid h-14 w-14 place-items-center rounded-2xl text-3xl"
+              className="relative grid h-14 w-14 place-items-center rounded-2xl text-3xl max-[560px]:h-11 max-[560px]:w-11 max-[560px]:rounded-xl max-[560px]:text-2xl"
               style={{ background: `linear-gradient(135deg, ${color}, #070826)`, boxShadow: `0 0 24px ${color}88` }}
             >
               {icon}
             </span>
-            <h3 className="relative mt-6 text-lg font-black">{title}</h3>
-            <p className="relative mt-2 text-sm leading-relaxed text-white/65">{text}</p>
+            <h3 className="relative mt-6 text-lg font-black max-[560px]:mt-4 max-[560px]:text-[15px] max-[560px]:leading-tight">{title}</h3>
+            <p className="relative mt-2 text-sm leading-relaxed text-white/65 max-[560px]:text-xs">{text}</p>
           </Reveal>
         ))}
       </div>
@@ -96,7 +96,7 @@ export function Marquee() {
     <div className="relative -rotate-1 overflow-hidden border-y border-[#ff2bf1]/40 bg-[linear-gradient(90deg,#ff0bff,#9810b4,#3339c8,#0fb7ff)] py-4 shadow-[0_0_40px_rgba(255,11,255,0.35)]">
       <div className="marquee-track">
         {items.map((t, i) => (
-          <span key={i} className="flex items-center gap-6 px-6 text-xl font-black uppercase tracking-wide text-white">
+          <span key={i} className="flex items-center gap-6 px-6 text-xl font-black uppercase tracking-wide text-white max-[560px]:gap-4 max-[560px]:px-4 max-[560px]:text-base">
             {t}
             <span className="text-[#070826]">✦</span>
           </span>
@@ -127,7 +127,7 @@ export function Features() {
   const f = features[active];
 
   return (
-    <section id="features" className="relative overflow-hidden bg-[#070826] bg-[radial-gradient(circle_at_80%_30%,rgba(51,57,200,0.35),transparent_40%),radial-gradient(circle_at_10%_80%,rgba(255,11,255,0.2),transparent_40%)] px-[clamp(20px,5vw,80px)] py-28">
+    <section id="features" className="relative overflow-hidden bg-[#070826] bg-[radial-gradient(circle_at_80%_30%,rgba(51,57,200,0.35),transparent_40%),radial-gradient(circle_at_10%_80%,rgba(255,11,255,0.2),transparent_40%)] px-[clamp(20px,5vw,80px)] py-28 max-[560px]:py-16">
       <div className="mx-auto grid max-w-300 grid-cols-[minmax(0,1fr)_minmax(300px,0.9fr)] items-center gap-[clamp(32px,6vw,96px)] max-[960px]:grid-cols-1">
         <div>
           <SectionTitle center={false} eyebrow="Features" title="Built for" accent="live energy." />
@@ -187,7 +187,7 @@ export function Features() {
           </div>
         </div>
 
-        <div className="relative grid min-h-150 place-items-center max-[560px]:min-h-115">
+        <div className="relative grid min-h-150 place-items-center max-[960px]:min-h-130 max-[560px]:min-h-105">
           <div className="absolute aspect-square w-[min(100%,460px)] rounded-full bg-[radial-gradient(circle,rgba(255,11,255,0.35),rgba(51,57,200,0.2)_45%,transparent_70%)] blur-2xl" />
           <motion.div
             className="neon-ring absolute aspect-square w-[min(92%,440px)] rounded-full"
@@ -222,7 +222,7 @@ export function Features() {
 /* ---------- About: split layout ---------- */
 export function About() {
   return (
-    <section id="about" className="relative overflow-hidden bg-[#070826] px-[clamp(20px,5vw,80px)] py-28">
+    <section id="about" className="relative overflow-hidden bg-[#070826] px-[clamp(20px,5vw,80px)] py-28 max-[560px]:py-16">
       <div className="aurora aurora-2 opacity-25!" />
       <div className="relative mx-auto grid max-w-300 grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-[clamp(32px,6vw,88px)] max-[960px]:grid-cols-1">
         <div>
@@ -256,10 +256,10 @@ export function About() {
 /* ---------- Download CTA ---------- */
 export function DownloadCTA() {
   return (
-    <section className="relative bg-[#070826] px-[clamp(20px,5vw,80px)] pb-24">
+    <section className="relative bg-[#070826] px-[clamp(20px,5vw,80px)] pb-24 max-[560px]:pb-16">
       <Reveal
         scale={0.95}
-        className="relative mx-auto max-w-300 overflow-hidden rounded-[36px] border border-[#ff2bf1]/40 bg-[radial-gradient(circle_at_15%_20%,rgba(255,11,255,0.45),transparent_45%),radial-gradient(circle_at_85%_80%,rgba(15,183,255,0.4),transparent_45%),linear-gradient(135deg,#1a0b4a,#0b0b30)] px-8 py-16 text-center shadow-[0_0_60px_rgba(255,11,255,0.25)] sm:px-16"
+        className="relative mx-auto max-w-300 overflow-hidden rounded-[36px] border border-[#ff2bf1]/40 bg-[radial-gradient(circle_at_15%_20%,rgba(255,11,255,0.45),transparent_45%),radial-gradient(circle_at_85%_80%,rgba(15,183,255,0.4),transparent_45%),linear-gradient(135deg,#1a0b4a,#0b0b30)] px-8 py-16 text-center shadow-[0_0_60px_rgba(255,11,255,0.25)] max-[560px]:rounded-3xl max-[560px]:px-5 max-[560px]:py-12 sm:px-16"
       >
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-size-[48px_48px]" />
         <Image alt="" width={512} height={512} className="neon-pulse relative mx-auto h-20 w-20 rounded-full" src="/assets/mizvo-icon.png" />

@@ -20,7 +20,7 @@ export function AgencyReward() {
     <section
       id="agency-rewards"
       aria-labelledby="agency-rewards-title"
-      className="relative overflow-hidden bg-[#070826] bg-[radial-gradient(circle_at_50%_0%,rgba(152,16,180,0.35),transparent_45%),radial-gradient(circle_at_90%_90%,rgba(15,183,255,0.18),transparent_40%)] px-[clamp(20px,5vw,80px)] py-28 text-white"
+      className="relative overflow-hidden bg-[#070826] bg-[radial-gradient(circle_at_50%_0%,rgba(152,16,180,0.35),transparent_45%),radial-gradient(circle_at_90%_90%,rgba(15,183,255,0.18),transparent_40%)] px-[clamp(20px,5vw,80px)] py-28 text-white max-[560px]:py-16"
     >
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-size-[64px_64px] mask-[radial-gradient(ellipse_at_top,#000_25%,transparent_70%)]" />
 
@@ -49,14 +49,14 @@ export function AgencyReward() {
       </div>
 
       {/* Steps -> reward */}
-      <div className="relative mx-auto mt-16 grid max-w-300 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-stretch gap-6 max-[960px]:grid-cols-1">
+      <div className="relative mx-auto mt-16 grid max-w-300 max-[560px]:mt-10 max-[560px]:gap-4 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-stretch gap-6 max-[960px]:grid-cols-1">
         {/* Requirements */}
-        <Reveal x={-50} y={0} className="neon-box relative rounded-[28px] border border-[#12c8ff]/35 bg-white/4 p-7 backdrop-blur-xl sm:p-9">
+        <Reveal x={-50} y={0} className="neon-box relative rounded-[28px] border border-[#12c8ff]/35 bg-white/4 p-5 backdrop-blur-xl sm:p-9">
           <p className="text-xs font-black uppercase tracking-[0.25em] text-[#12c8ff]">Agency requirements</p>
           <div className="relative mt-8 grid gap-6">
             <span className="absolute bottom-10 left-7 top-10 w-0.5 bg-[linear-gradient(180deg,#ff0bff,#0fb7ff)] shadow-[0_0_10px_#ff0bff]" aria-hidden="true" />
             {steps.map((s, i) => (
-              <Reveal key={s.n} delay={0.15 + i * 0.15} x={-20} y={0} className="relative flex items-center gap-5">
+              <Reveal key={s.n} delay={0.15 + i * 0.15} x={-20} y={0} className="relative flex items-center gap-5 max-[560px]:gap-3">
                 <span className="relative z-10 grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[linear-gradient(135deg,#ff0bff,#3339c8)] text-2xl shadow-[0_0_24px_rgba(255,11,255,0.55)]">
                   {s.icon}
                 </span>
@@ -90,9 +90,9 @@ export function AgencyReward() {
 
         {/* Reward */}
         <Reveal x={50} y={0} delay={0.1} className="relative rounded-[28px] bg-[linear-gradient(135deg,#ff0bff,#9810b4,#3339c8,#0fb7ff)] p-px shadow-[0_0_50px_rgba(255,11,255,0.3)]">
-          <div className="relative h-full overflow-hidden rounded-[27px] bg-[#0b0b30] bg-[radial-gradient(circle_at_50%_0%,rgba(255,11,255,0.25),transparent_55%)] p-7 sm:p-9">
+          <div className="relative h-full overflow-hidden rounded-[27px] bg-[#0b0b30] max-[560px]:p-5! bg-[radial-gradient(circle_at_50%_0%,rgba(255,11,255,0.25),transparent_55%)] p-7 sm:p-9">
             <Float className="pointer-events-none absolute right-6 top-5 text-3xl">🎁</Float>
-            <p className="text-xs font-black uppercase tracking-[0.25em] text-[#ff2bf1]">You will get extra reward</p>
+            <p className="pr-10 text-xs font-black uppercase tracking-[0.25em] text-[#ff2bf1]">You will get extra reward</p>
             <div className="mt-7 grid grid-cols-2 gap-4">
               {rewards.map((r, i) => (
                 <motion.div

@@ -35,7 +35,7 @@ export default function SalaryTable() {
         </p>
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-100 border-collapse text-left">
+        <table className="w-full min-w-170 border-collapse whitespace-nowrap text-left">
           <caption className="sr-only">Host salary and agency policy tiers, coin targets, base dollar amounts, rates, agency payouts, and rewards</caption>
           <thead className="bg-[linear-gradient(90deg,#2a0b7a,#3339c8,#0fb7ff)] text-xs uppercase tracking-[0.12em] text-white sm:text-sm">
             <tr>
