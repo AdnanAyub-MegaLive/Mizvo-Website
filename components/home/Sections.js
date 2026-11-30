@@ -74,15 +74,20 @@ export function AgencyReward() {
             viewport={{ once: true }}
             transition={{ type: "spring", stiffness: 120, damping: 12 }}
           >
+            <motion.div
+              className="neon-ring absolute -inset-3 rounded-full"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
+            />
             <Image
-              alt="Mizvo Live dolphin mascot holding a reward coin"
-              width={1248}
-              height={832}
-              className="mx-auto h-40 w-64 object-contain drop-shadow-[0_14px_22px_rgba(168,85,247,0.45)] sm:h-56 sm:w-90 lg:h-64 lg:w-104"
-              src="/assets/secondary-logo.png"
+              alt="Mizvo Live logo"
+              width={512}
+              height={512}
+              className="neon-pulse relative mx-auto h-32 w-32 rounded-full object-contain sm:h-40 sm:w-40 lg:h-44 lg:w-44"
+              src="/assets/mizvo-icon.png"
             />
           </motion.div>
-          <div className="relative mx-auto -mt-4 max-w-240 px-3 sm:-mt-8 sm:px-10">
+          <div className="relative mx-auto mt-8 max-w-240 px-3 sm:mt-10 sm:px-10">
             <span className="absolute left-0 top-1/2 h-12 w-full -translate-y-1/2 skew-x-[-8deg] border-2 border-[#b31fcf] bg-[#140540] shadow-[0_0_18px_rgba(217,70,239,0.3)] sm:h-16" />
             <span className="absolute -left-3 top-1/2 h-9 w-16 -translate-y-1/2 border-y-2 border-l-2 border-[#b31fcf] bg-[#22086b] sm:-left-8 sm:w-24" />
             <span className="absolute -right-3 top-1/2 h-9 w-16 -translate-y-1/2 border-y-2 border-r-2 border-[#b31fcf] bg-[#22086b] sm:-right-8 sm:w-24" />
