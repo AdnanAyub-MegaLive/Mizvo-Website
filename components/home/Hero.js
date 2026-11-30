@@ -43,31 +43,6 @@ const stores = [
   ["Android", "Download APK", "#", <span key="a" className="text-2xl">🤖</span>],
 ];
 
-const rotating = ["voice.", "vibes.", "party."];
-
-function RotatingWord() {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const t = setInterval(() => setI((n) => (n + 1) % rotating.length), 2600);
-    return () => clearInterval(t);
-  }, []);
-  return (
-    <span className="relative inline-block">
-      <AnimatePresence mode="wait">
-        <motion.span
-          key={rotating[i]}
-          className="neon-gradient-text inline-block"
-          initial={{ y: "70%", opacity: 0, filter: "blur(8px)" }}
-          animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-          exit={{ y: "-70%", opacity: 0, filter: "blur(8px)" }}
-          transition={{ duration: 0.45, ease }}
-        >
-          {rotating[i]}
-        </motion.span>
-      </AnimatePresence>
-    </span>
-  );
-}
 
 function SoundWave({ bars = 28 }) {
   return (
@@ -240,19 +215,34 @@ export default function Hero() {
             Voice rooms, gifts, friends &amp; pure live energy
           </motion.span>
 
-          <h1 className="mt-7 text-[clamp(48px,7.4vw,100px)] font-black leading-[0.95] tracking-tight">
-            {["Make friends", "through your"].map((line, i) => (
-              <span key={line} className="-mx-6 -my-3 block overflow-hidden px-6 py-3">
-                <motion.span className="neon-text block" initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.3 + i * 0.12, ease }}>
-                  {line}
-                </motion.span>
-              </span>
-            ))}
-            <span className="-mx-6 -my-3 block overflow-hidden px-6 py-3">
-              <motion.span className="block" initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.54, ease }}>
-                <RotatingWord />
+          <h1 className="mt-7 font-black tracking-tight">
+            <span className="-mx-6 -my-2 block overflow-hidden px-6 py-2">
+              <motion.span
+                className="block whitespace-nowrap text-[clamp(24px,2.9vw,44px)] leading-tight text-white/90 max-[960px]:text-[clamp(26px,5.4vw,44px)] max-[420px]:whitespace-normal"
+                initial={{ y: "110%" }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.9, delay: 0.3, ease }}
+              >
+                Make new friends through
               </motion.span>
             </span>
+            <span className="-mx-6 -my-3 block overflow-hidden px-6 py-3">
+              <motion.span
+                className="neon-gradient-text block text-[clamp(56px,7.6vw,108px)] leading-[1.02]"
+                initial={{ y: "110%" }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.9, delay: 0.45, ease }}
+              >
+                your voice
+              </motion.span>
+            </span>
+            <motion.span
+              aria-hidden="true"
+              className="mt-3 block h-1.5 w-40 origin-left rounded-full bg-[linear-gradient(90deg,#ff0bff,#3339c8,#0fb7ff)] shadow-[0_0_14px_#ff0bff]"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 0.8, delay: 0.9, ease }}
+            />
           </h1>
 
           <motion.p
